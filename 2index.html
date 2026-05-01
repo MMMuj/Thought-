@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thought Sharing about me App</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    margin:0;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:420px;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    color:#e91e63;
+    margin-bottom:15px;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+    padding:12px;
+    border:2px solid #f8bbd0;
+    border-radius:12px;
+    resize:none;
+    font-size:16px;
+    outline:none;
+}
+
+.counter{
+    text-align:right;
+    margin-top:5px;
+    color:#666;
+    font-size:14px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.share-btn{
+    background:#e91e63;
+    color:white;
+}
+
+.example-btn{
+    background:#fce4ec;
+    color:#e91e63;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.examples{
+    margin-top:15px;
+    font-size:14px;
+    color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Thought Sharing about me</h2>
+
+    <textarea id="thoughtBox" maxlength="100" placeholder="Write your thought..."></textarea>
+    <div class="counter"><span id="count">0</span>/100</div>
+
+    <button class="share-btn" onclick="shareThought()">Share Thought</button>
+    <button class="example-btn" onclick="loadExample()">Insert Example</button>
+
+    <div class="examples">
+        <b>Examples:</b><br>
+        1. I believe in you more than you know.<br>
+        2. You make ordinary days feel special.<br>
+        3. My heart feels calm when I talk to you.
+    </div>
+</div>
+
+<script>
+const thoughtBox = document.getElementById("thoughtBox");
+const count = document.getElementById("count");
+
+thoughtBox.addEventListener("input", () => {
+    count.textContent = thoughtBox.value.length;
+});
+
+const examples = [
+    "I believe in you more than you know.",
+    "You make ordinary days feel special.",
+    "My heart feels calm when I talk to you."
+];
+
+function loadExample(){
+    let random = examples[Math.floor(Math.random() * examples.length)];
+    thoughtBox.value = random;
+    count.textContent = random.length;
+}
+
+function shareThought(){
+    let text = thoughtBox.value.trim();
+
+    if(text === ""){
+        alert("Please write a thought first.");
+        return;
+    }
+
+    if(navigator.share){
+        navigator.share({
+            title: "Thought Sharing",
+            text: text
+        });
+    }else{
+        navigator.clipboard.writeText(text);
+        alert("Thought copied! Paste anywhere to share.");
+    }
+}
+</script>
+
+</body>
+</html>
